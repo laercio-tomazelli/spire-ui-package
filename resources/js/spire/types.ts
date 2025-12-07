@@ -21,6 +21,16 @@ export interface InputInstance extends SpireUIInstance {
   disable(state?: boolean): this;
 }
 
+export interface TextareaInstance extends SpireUIInstance {
+  value(): string;
+  setValue(v: string): this;
+  focus(): this;
+  clear(): this;
+  disable(state?: boolean): this;
+  readonly(state?: boolean): this;
+  error(msg?: string): this;
+}
+
 export interface ModalInstance extends SpireUIInstance {
   open(): this;
   close(): this;
@@ -376,11 +386,35 @@ export interface RatingInstance extends SpireUIInstance {
   readonly(state?: boolean): this;
 }
 
+export interface RadioBadgeInstance extends SpireUIInstance {
+  select(value: string): this;
+  getValue(): string;
+  setValue(value: string): this;
+}
+
 export interface CollapseInstance extends SpireUIInstance {
   toggle(): this;
   open(): this;
   close(): this;
   isOpen(): boolean;
+}
+
+export interface SidebarInstance extends SpireUIInstance {
+  toggle(): this;
+  collapse(): this;
+  expand(): this;
+  openMobile(): this;
+  closeMobile(): this;
+  toggleMobile(): this;
+  isCollapsed(): boolean;
+  openSubmenu(itemId: string): this;
+  closeSubmenu(itemId: string): this;
+  closeAllSubmenus(): this;
+}
+
+export interface NavbarInstance extends SpireUIInstance {
+  showLogo(): this;
+  hideLogo(): this;
 }
 
 export interface SpireUIAPI {
@@ -439,5 +473,29 @@ declare global {
     $carousel?: CarouselInstance;
     $rating?: RatingInstance;
     $collapse?: CollapseInstance;
+    $window?: WindowInstance;
+    $windowtaskbar?: WindowTaskbarInstance;
   }
+}
+
+// =====================
+// WINDOW MANAGER
+// =====================
+
+export interface WindowInstance extends SpireUIInstance {
+  minimize(): this;
+  maximize(): this;
+  restore(): this;
+  close(): this;
+  focus(): this;
+  setTitle(title: string): this;
+  getTitle(): string;
+  getId(): string;
+  getElement(): HTMLElement;
+  isMinimized(): boolean;
+  isMaximized(): boolean;
+}
+
+export interface WindowTaskbarInstance extends SpireUIInstance {
+  // Taskbar manages itself via events
 }
